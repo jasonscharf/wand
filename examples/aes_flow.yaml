@@ -1,0 +1,26 @@
+name: AES_Encryption_Flow
+config:
+  app_key: "myappsecret"
+components:
+  - id: reader
+    type: file_read
+    config:
+      path: "input.txt"
+  - id: encryptor
+    type: aes_encrypt
+    config:
+      key: !!binary "MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5MDE=" # 32 bytes base64
+      iv: !!binary "MDEyMzQ1Njc4OTAxMjM0NQ==" # 16 bytes base64
+  - id: writer
+    type: file_write
+    config:
+      path: "output.enc"
+connections:
+  - source_component: reader
+    source_port: out
+    target_component: encryptor
+    target_port: in
+  - source_component: encryptor
+    source_port: out
+    target_component: writer
+    target_port: in

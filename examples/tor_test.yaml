@@ -1,0 +1,15 @@
+name: tor_test
+components:
+  - id: getter
+    type: http_get
+    config:
+      url: http://checkip.amazonaws.com
+  - id: writer
+    type: file_write
+    config:
+      path: tor_ip.txt
+connections:
+  - source_component: getter
+    source_port: out
+    target_component: writer
+    target_port: in
